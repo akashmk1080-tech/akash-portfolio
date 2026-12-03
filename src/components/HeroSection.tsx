@@ -106,12 +106,16 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
           <View style={[styles.statsBar, isMobile && styles.statsBarMobile]}>
             {HERO_STATS.map((stat, index) => (
               <React.Fragment key={stat.label}>
-                <View style={styles.statItem}>
+                <View style={[styles.statItem, isMobile && styles.statItemMobile]}>
                   <Text style={styles.statValue}>{stat.value}</Text>
                   <Text style={styles.statLabel}>{stat.label}</Text>
                 </View>
-                {index < HERO_STATS.length - 1 && isWideLayout ? (
-                  <View style={styles.statDivider} />
+                {index < HERO_STATS.length - 1 ? (
+                  isMobile ? (
+                    <View style={styles.statDividerHorizontal} />
+                  ) : (
+                    <View style={styles.statDivider} />
+                  )
                 ) : null}
               </React.Fragment>
             ))}
@@ -272,7 +276,7 @@ const styles = StyleSheet.create({
   },
   statsBar: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexWrap: 'nowrap',
     alignItems: 'center',
     backgroundColor: COLORS.bgElevated,
     borderRadius: RADIUS.md,
@@ -282,25 +286,36 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
     gap: 20,
     alignSelf: 'flex-start',
+    maxWidth: '100%',
   },
   statsBarMobile: {
     width: '100%',
     flexDirection: 'column',
-    alignItems: 'flex-start',
-    gap: 14,
+    flexWrap: 'nowrap',
+    alignItems: 'stretch',
+    alignSelf: 'stretch',
+    paddingVertical: 16,
+    paddingHorizontal: 18,
+    gap: 12,
   },
   statItem: {
     gap: 4,
+    minWidth: 0,
+  },
+  statItemMobile: {
+    width: '100%',
   },
   statValue: {
     fontFamily: FONTS.sans,
     fontSize: 20,
+    lineHeight: 26,
     fontWeight: '700',
     color: COLORS.accent,
   },
   statLabel: {
     fontFamily: FONTS.sans,
     fontSize: 13,
+    lineHeight: 18,
     fontWeight: '500',
     color: COLORS.textSecondary,
   },
@@ -308,6 +323,11 @@ const styles = StyleSheet.create({
     width: 1,
     height: 36,
     backgroundColor: 'rgba(255, 255, 255, 0.12)',
+  },
+  statDividerHorizontal: {
+    width: '100%',
+    height: 1,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
   },
   photoColumn: {
     flex: 0.95,
