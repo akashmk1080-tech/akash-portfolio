@@ -83,7 +83,7 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
               onPress={() => handlePress('contact')}
               style={styles.hireButtonSmall}
             >
-              <Text style={styles.hireButtonText}>Hire Me</Text>
+              <Text style={styles.hireButtonText}>Contact Me</Text>
             </Pressable>
             <Pressable
               onPress={() => setMenuOpen((prev) => !prev)}
@@ -111,7 +111,7 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
               hireHovered && Platform.OS === 'web' && styles.webHoverLift,
             ]}
           >
-            <Text style={styles.hireButtonText}>Hire Me</Text>
+            <Text style={styles.hireButtonText}>Contact Me</Text>
           </Pressable>
         )}
       </View>
