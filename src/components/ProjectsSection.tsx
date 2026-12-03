@@ -8,7 +8,7 @@ import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
 
 export function ProjectsSection() {
-  const { isTwoColumn } = useResponsive();
+  const { isTwoColumn, isMobile, isSmallPhone } = useResponsive();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredLinkKey, setHoveredLinkKey] = useState<string | null>(null);
 
@@ -44,6 +44,7 @@ export function ProjectsSection() {
               onPress={() => handleCardPress(project)}
               style={[
                 styles.card,
+                isMobile && styles.cardCompact,
                 isTwoColumn ? styles.cardDesktop : styles.cardMobile,
                 isExpanded && styles.cardSelected,
               ]}
@@ -58,7 +59,9 @@ export function ProjectsSection() {
               </View>
 
               <View style={styles.body}>
-                <Text style={styles.title}>{project.title}</Text>
+                <Text style={[styles.title, isSmallPhone && styles.titleSmall]}>
+                  {project.title}
+                </Text>
                 <Text style={styles.description}>{project.description}</Text>
               </View>
 
@@ -151,9 +154,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 18,
   },
+  cardCompact: {
+    padding: 18,
+    gap: 14,
+  },
   cardDesktop: {
     width: '48.8%',
-    minWidth: 300,
+    minWidth: 0,
     flexGrow: 1,
   },
   cardMobile: {
@@ -164,9 +171,10 @@ const styles = StyleSheet.create({
   },
   topRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
+    gap: 10,
   },
   iconBox: {
     width: 44,
@@ -185,6 +193,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.04)',
     borderWidth: 1,
     borderColor: COLORS.glassBorder,
+    flexShrink: 1,
   },
   categoryText: {
     fontFamily: FONTS.mono,
@@ -198,9 +207,14 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: FONTS.sans,
     fontSize: 20,
+    lineHeight: 27,
     fontWeight: '700',
     color: COLORS.textPrimary,
     letterSpacing: -0.3,
+  },
+  titleSmall: {
+    fontSize: 18,
+    lineHeight: 24,
   },
   description: {
     fontFamily: FONTS.sans,

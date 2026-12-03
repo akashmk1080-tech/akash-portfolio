@@ -200,7 +200,7 @@ export function ContactFooterSection() {
       </View>
 
       {/* Footer */}
-      <View style={styles.footer}>
+      <View style={[styles.footer, isMobile && styles.footerMobile]}>
         <Text style={styles.footerText}>
           © {new Date().getFullYear()} {PROFILE.name} · Built with React Native &amp; Expo
         </Text>
@@ -274,6 +274,7 @@ const styles = StyleSheet.create({
   },
   linkTextGroup: {
     flex: 1,
+    minWidth: 0,
     gap: 2,
   },
   linkLabel: {
@@ -374,6 +375,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     gap: 10,
+  },
+  footerMobile: {
+    marginTop: 48,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: 6,
   },
   footerText: {
     fontFamily: FONTS.sans,

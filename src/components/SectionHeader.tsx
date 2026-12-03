@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { COLORS, FONTS } from '../constants/theme';
+import { useResponsive } from '../hooks/useResponsive';
 
 interface SectionHeaderProps {
   eyebrow: string;
@@ -9,13 +10,15 @@ interface SectionHeaderProps {
 }
 
 export function SectionHeader({ eyebrow, title, subtitle }: SectionHeaderProps) {
+  const { isMobile } = useResponsive();
+
   return (
     <View style={styles.container}>
       <View style={styles.eyebrowRow}>
         <View style={styles.accentBar} />
         <Text style={styles.eyebrow}>{eyebrow.toUpperCase()}</Text>
       </View>
-      <Text style={styles.title}>{title}</Text>
+      <Text style={[styles.title, isMobile && styles.titleMobile]}>{title}</Text>
       {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
     </View>
   );
@@ -47,9 +50,15 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: FONTS.sans,
     fontSize: 30,
+    lineHeight: 38,
     fontWeight: '700',
     letterSpacing: -0.6,
     color: COLORS.textPrimary,
+  },
+  titleMobile: {
+    fontSize: 25,
+    lineHeight: 32,
+    letterSpacing: -0.4,
   },
   subtitle: {
     fontFamily: FONTS.sans,

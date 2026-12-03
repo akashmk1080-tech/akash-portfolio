@@ -8,7 +8,7 @@ import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
 
 export function SkillsSection() {
-  const { isTwoColumn } = useResponsive();
+  const { isTwoColumn, isMobile } = useResponsive();
 
   return (
     <View>
@@ -22,7 +22,11 @@ export function SkillsSection() {
         {SKILL_CATEGORIES.map((category) => (
           <GlassCard
             key={category.id}
-            style={[styles.card, isTwoColumn ? styles.cardDesktop : styles.cardMobile]}
+            style={[
+              styles.card,
+              isMobile && styles.cardCompact,
+              isTwoColumn ? styles.cardDesktop : styles.cardMobile,
+            ]}
           >
             <View style={styles.cardHeader}>
               <View style={styles.iconBox}>
@@ -55,9 +59,13 @@ const styles = StyleSheet.create({
     padding: 22,
     gap: 18,
   },
+  cardCompact: {
+    padding: 18,
+    gap: 14,
+  },
   cardDesktop: {
     width: '48.8%',
-    minWidth: 280,
+    minWidth: 0,
     flexGrow: 1,
   },
   cardMobile: {
@@ -81,9 +89,11 @@ const styles = StyleSheet.create({
   categoryTitle: {
     fontFamily: FONTS.sans,
     fontSize: 17,
+    lineHeight: 23,
     fontWeight: '700',
     color: COLORS.textPrimary,
-    flexShrink: 1,
+    flex: 1,
+    minWidth: 0,
   },
   badgesWrap: {
     flexDirection: 'row',

@@ -8,7 +8,7 @@ import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
 
 export function EducationSection() {
-  const { isTwoColumn, isSmallPhone } = useResponsive();
+  const { isTwoColumn, isMobile, isSmallPhone } = useResponsive();
 
   return (
     <View>
@@ -20,14 +20,14 @@ export function EducationSection() {
 
       <View style={styles.list}>
         {EDUCATION.map((item) => (
-          <GlassCard key={item.id} style={styles.card}>
+          <GlassCard key={item.id} style={[styles.card, isMobile && styles.cardCompact]}>
             <View style={[styles.row, !isTwoColumn && styles.rowMobile]}>
-              <View style={styles.leftGroup}>
-                <View style={styles.iconBox}>
-                  <Ionicons name={item.icon} size={22} color={COLORS.accent} />
+              <View style={[styles.leftGroup, isMobile && styles.leftGroupMobile]}>
+                <View style={[styles.iconBox, isMobile && styles.iconBoxMobile]}>
+                  <Ionicons name={item.icon} size={isMobile ? 19 : 22} color={COLORS.accent} />
                 </View>
                 <View style={styles.textGroup}>
-                  <Text style={styles.degree}>{item.degree}</Text>
+                  <Text style={[styles.degree, isMobile && styles.degreeMobile]}>{item.degree}</Text>
                   <Text style={styles.institution}>{item.institution}</Text>
                   <Text style={styles.detail}>{item.detail}</Text>
                 </View>
@@ -56,6 +56,9 @@ const styles = StyleSheet.create({
   card: {
     padding: 24,
   },
+  cardCompact: {
+    padding: 18,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -68,9 +71,14 @@ const styles = StyleSheet.create({
   },
   leftGroup: {
     flex: 1,
+    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 16,
+  },
+  leftGroupMobile: {
+    gap: 12,
+    width: '100%',
   },
   iconBox: {
     width: 44,
@@ -83,19 +91,31 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 2,
   },
+  iconBoxMobile: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+  },
   textGroup: {
     flex: 1,
+    minWidth: 0,
     gap: 4,
   },
   degree: {
     fontFamily: FONTS.sans,
     fontSize: 18,
+    lineHeight: 24,
     fontWeight: '700',
     color: COLORS.textPrimary,
+  },
+  degreeMobile: {
+    fontSize: 16.5,
+    lineHeight: 22,
   },
   institution: {
     fontFamily: FONTS.sans,
     fontSize: 15,
+    lineHeight: 21,
     fontWeight: '500',
     color: COLORS.accent,
   },

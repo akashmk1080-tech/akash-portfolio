@@ -34,7 +34,7 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
 
   return (
     <View style={[styles.wrapper, webGlassStyle, { paddingHorizontal: horizontalPadding }]}>
-      <View style={styles.bar}>
+      <View style={[styles.bar, isSmallPhone && styles.barSmall]}>
         {/* Left: Bold Orange Brand */}
         <Pressable
           onPress={() => handlePress('hero')}
@@ -81,9 +81,11 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
           <View style={styles.mobileRightGroup}>
             <Pressable
               onPress={() => handlePress('contact')}
-              style={styles.hireButtonSmall}
+              style={[styles.hireButtonSmall, isSmallPhone && styles.hireButtonCompact]}
             >
-              <Text style={styles.hireButtonText}>Contact Me</Text>
+              <Text style={[styles.hireButtonText, isSmallPhone && styles.hireButtonTextSmall]}>
+                Contact Me
+              </Text>
             </Pressable>
             <Pressable
               onPress={() => setMenuOpen((prev) => !prev)}
@@ -163,6 +165,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 16,
   },
+  barSmall: {
+    gap: 8,
+  },
   brand: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -208,6 +213,10 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: RADIUS.sm,
   },
+  hireButtonCompact: {
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+  },
   hireButtonHover: {
     backgroundColor: COLORS.accentLight,
   },
@@ -219,6 +228,9 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#FFFFFF',
+  },
+  hireButtonTextSmall: {
+    fontSize: 12.5,
   },
   mobileRightGroup: {
     flexDirection: 'row',

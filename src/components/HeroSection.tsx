@@ -110,7 +110,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
                   <Text style={styles.statValue}>{stat.value}</Text>
                   <Text style={styles.statLabel}>{stat.label}</Text>
                 </View>
-                {index < HERO_STATS.length - 1 && !isMobile ? (
+                {index < HERO_STATS.length - 1 && isWideLayout ? (
                   <View style={styles.statDivider} />
                 ) : null}
               </React.Fragment>
@@ -170,6 +170,8 @@ const styles = StyleSheet.create({
   },
   textColumn: {
     flex: 1.15,
+    width: '100%',
+    minWidth: 0,
     maxWidth: 620,
   },
   greeting: {
@@ -206,14 +208,14 @@ const styles = StyleSheet.create({
     lineHeight: 50,
   },
   roleTitleMobile: {
-    fontSize: 36,
+    fontSize: 34,
     lineHeight: 42,
-    letterSpacing: -0.8,
+    letterSpacing: -0.7,
   },
   roleTitleSmall: {
-    fontSize: 30,
+    fontSize: 28,
     lineHeight: 36,
-    letterSpacing: -0.6,
+    letterSpacing: -0.5,
   },
   subtitle: {
     fontFamily: FONTS.sans,
