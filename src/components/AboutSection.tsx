@@ -19,7 +19,7 @@ export function AboutSection() {
 
       <GlassCard interactive={false} style={[styles.card, isMobile && styles.cardMobile]}>
         <View style={[styles.grid, !isWideLayout && styles.gridMobile]}>
-          <View style={styles.bioColumn}>
+          <View style={[styles.bioColumn, !isWideLayout && styles.bioColumnStacked]}>
             {PROFILE.aboutParagraphs.map((paragraph, index) => (
               <Text key={index} style={styles.paragraph}>
                 {paragraph}
@@ -60,6 +60,13 @@ const styles = StyleSheet.create({
   bioColumn: {
     flex: 1.5,
     gap: 16,
+    minWidth: 0,
+  },
+  bioColumnStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+    width: '100%',
   },
   paragraph: {
     fontFamily: FONTS.sans,
@@ -71,9 +78,12 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 12,
     width: '100%',
+    minWidth: 0,
   },
   highlightsColumnMobile: {
-    flex: undefined,
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
   },
   highlightBox: {
     backgroundColor: COLORS.bgPrimary,

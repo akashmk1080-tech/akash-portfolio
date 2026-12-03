@@ -33,7 +33,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
     <View style={[styles.container, isMobile && styles.containerMobile]}>
       <View style={[styles.heroRow, stackHero && styles.heroRowMobile]}>
         {/* Left Column: Greeting, Name, Big Orange Title, Socials, CTAs, Stats */}
-        <View style={styles.textColumn}>
+        <View style={[styles.textColumn, stackHero && styles.textColumnStacked]}>
           <Text style={styles.greeting}>Hi I am</Text>
           <Text style={[styles.name, isMobile && styles.nameMobile]}>{PROFILE.name}</Text>
 
@@ -177,6 +177,12 @@ const styles = StyleSheet.create({
     width: '100%',
     minWidth: 0,
     maxWidth: 620,
+  },
+  textColumnStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+    maxWidth: '100%',
   },
   greeting: {
     fontFamily: FONTS.sans,
@@ -335,6 +341,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   photoColumnMobile: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
     width: '100%',
     alignItems: 'center',
   },

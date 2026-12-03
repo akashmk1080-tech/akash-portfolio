@@ -70,8 +70,8 @@ export function ContactFooterSection() {
 
       <View style={[styles.grid, !isWideLayout && styles.gridMobile]}>
         {/* Direct Recruiter Links */}
-        <View style={styles.linksColumn}>
-          <GlassCard interactive={false} style={styles.infoCard}>
+        <View style={[styles.linksColumn, !isWideLayout && styles.columnStacked]}>
+          <GlassCard interactive={false} style={[styles.infoCard, !isWideLayout && styles.infoCardStacked]}>
             <Text style={styles.infoTitle}>Direct Channels</Text>
             <Text style={styles.infoSubtitle}>
               Reach out directly via email or connect on GitHub and LinkedIn.
@@ -116,7 +116,7 @@ export function ContactFooterSection() {
         </View>
 
         {/* Contact Form UI */}
-        <View style={styles.formColumn}>
+        <View style={[styles.formColumn, !isWideLayout && styles.columnStacked]}>
           <GlassCard interactive={false} style={styles.formCard}>
             <Text style={styles.formTitle}>Send a Message</Text>
 
@@ -221,13 +221,24 @@ const styles = StyleSheet.create({
   },
   linksColumn: {
     flex: 1,
+    minWidth: 0,
   },
   formColumn: {
     flex: 1.25,
+    minWidth: 0,
+  },
+  columnStacked: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+    width: '100%',
   },
   infoCard: {
     height: '100%',
     gap: 14,
+  },
+  infoCardStacked: {
+    height: 'auto',
   },
   infoTitle: {
     fontFamily: FONTS.sans,
