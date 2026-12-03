@@ -163,8 +163,8 @@ export const EDUCATION: EducationItem[] = [
     id: 'puc',
     degree: 'Pre-University (2nd PUC)',
     institution: 'Karnataka State Board',
-    period: 'Completed · 85.67%',
-    detail: 'Strong foundation in Mathematics, Physics, and Computer Science.',
+    period: 'Completed in 2023',
+    detail: 'Completed pre-university studies under the Karnataka State Board.',
     icon: 'ribbon-outline',
   },
 ];
