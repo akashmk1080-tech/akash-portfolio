@@ -21,6 +21,8 @@ export interface ProjectItem {
   tech: string[];
   icon: 'bulb-outline' | 'sparkles-outline' | 'analytics-outline' | 'cube-outline';
   highlights: string[];
+  liveUrl?: string;
+  repoUrl?: string;
 }
 
 export interface EducationItem {
@@ -113,6 +115,8 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React Native', 'Expo', 'Supabase', 'Clerk', 'Gemini Vision API'],
     icon: 'bulb-outline',
     highlights: ['Live GPS tagging', 'AI damage verification', 'Civic authority routing'],
+    liveUrl: 'https://nammabelaku.netlify.app/',
+    repoUrl: 'https://github.com/akashmk1080-tech/namma_belaku',
   },
   {
     id: 'sky-assistant',

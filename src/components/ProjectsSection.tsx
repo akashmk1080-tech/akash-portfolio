@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS, RADIUS } from '../constants/theme';
+import { COLORS, FONTS, RADIUS, webTransitionStyle } from '../constants/theme';
 import { PROJECTS, ProjectItem } from '../data/portfolio';
 import { useResponsive } from '../hooks/useResponsive';
 import { GlassCard } from './GlassCard';
@@ -10,8 +10,17 @@ import { SectionHeader } from './SectionHeader';
 export function ProjectsSection() {
   const { isMobile } = useResponsive();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [hoveredLinkKey, setHoveredLinkKey] = useState<string | null>(null);
 
-  const toggleProject = (project: ProjectItem) => {
+  const openUrl = (url: string) => {
+    Linking.openURL(url).catch(() => {});
+  };
+
+  const handleCardPress = (project: ProjectItem) => {
+    if (project.liveUrl) {
+      openUrl(project.liveUrl);
+      return;
+    }
     setSelectedId((prev) => (prev === project.id ? null : project.id));
   };
 
@@ -26,10 +35,13 @@ export function ProjectsSection() {
       <View style={styles.grid}>
         {PROJECTS.map((project) => {
           const isExpanded = selectedId === project.id;
+          const liveKey = `${project.id}-live`;
+          const repoKey = `${project.id}-repo`;
+
           return (
             <GlassCard
               key={project.id}
-              onPress={() => toggleProject(project)}
+              onPress={() => handleCardPress(project)}
               style={[
                 styles.card,
                 isMobile ? styles.cardMobile : styles.cardDesktop,
@@ -58,6 +70,60 @@ export function ProjectsSection() {
                   </View>
                 ))}
               </View>
+
+              {project.liveUrl || project.repoUrl ? (
+                <View style={styles.linksRow}>
+                  {project.liveUrl ? (
+                    <Pressable
+                      onPress={() => openUrl(project.liveUrl!)}
+                      onHoverIn={() => setHoveredLinkKey(liveKey)}
+                      onHoverOut={() => setHoveredLinkKey(null)}
+                      accessibilityRole="link"
+                      accessibilityLabel={`Visit ${project.title} live website`}
+                      style={[
+                        styles.linkButton,
+                        styles.liveButton,
+                        webTransitionStyle,
+                        hoveredLinkKey === liveKey && styles.liveButtonHover,
+                      ]}
+                    >
+                      <Ionicons name="globe-outline" size={14} color="#FFFFFF" />
+                      <Text style={styles.liveButtonText}>Visit Website</Text>
+                      <Ionicons name="open-outline" size={13} color="#FFFFFF" />
+                    </Pressable>
+                  ) : null}
+
+                  {project.repoUrl ? (
+                    <Pressable
+                      onPress={() => openUrl(project.repoUrl!)}
+                      onHoverIn={() => setHoveredLinkKey(repoKey)}
+                      onHoverOut={() => setHoveredLinkKey(null)}
+                      accessibilityRole="link"
+                      accessibilityLabel={`View ${project.title} GitHub repository`}
+                      style={[
+                        styles.linkButton,
+                        styles.repoButton,
+                        webTransitionStyle,
+                        hoveredLinkKey === repoKey && styles.repoButtonHover,
+                      ]}
+                    >
+                      <Ionicons
+                        name="logo-github"
+                        size={14}
+                        color={hoveredLinkKey === repoKey ? COLORS.accent : COLORS.textSecondary}
+                      />
+                      <Text
+                        style={[
+                          styles.repoButtonText,
+                          hoveredLinkKey === repoKey && styles.repoButtonTextHover,
+                        ]}
+                      >
+                        GitHub Repo
+                      </Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+              ) : null}
 
               <View style={styles.techRow}>
                 {project.tech.map((tag) => (
@@ -164,11 +230,56 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: COLORS.textMuted,
   },
+  linksRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  linkButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    paddingHorizontal: 13,
+    paddingVertical: 8,
+    borderRadius: RADIUS.sm,
+    borderWidth: 1,
+  },
+  liveButton: {
+    backgroundColor: COLORS.accent,
+    borderColor: COLORS.accent,
+  },
+  liveButtonHover: {
+    backgroundColor: COLORS.accentLight,
+    borderColor: COLORS.accentLight,
+  },
+  liveButtonText: {
+    fontFamily: FONTS.sans,
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  repoButton: {
+    backgroundColor: COLORS.bgPrimary,
+    borderColor: COLORS.glassBorder,
+  },
+  repoButtonHover: {
+    borderColor: COLORS.accentBorder,
+    backgroundColor: COLORS.accentSoft,
+  },
+  repoButtonText: {
+    fontFamily: FONTS.sans,
+    fontSize: 13,
+    fontWeight: '600',
+    color: COLORS.textSecondary,
+  },
+  repoButtonTextHover: {
+    color: COLORS.accent,
+  },
   techRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
-    paddingTop: 6,
+    paddingTop: 10,
     borderTopWidth: 1,
     borderTopColor: 'rgba(255, 255, 255, 0.08)',
   },
