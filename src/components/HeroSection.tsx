@@ -18,19 +18,20 @@ const HERO_STATS = [
 ];
 
 export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
-  const { isMobile, isTablet } = useResponsive();
+  const { isSmallPhone, isMobile, isTablet, isWideLayout, width } = useResponsive();
   const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
 
   const openExternal = (url: string) => {
     Linking.openURL(url).catch(() => {});
   };
 
-  const circleSize = isMobile ? 230 : isTablet ? 300 : 380;
-  const imageSize = isMobile ? 214 : isTablet ? 280 : 356;
+  const circleSize = isSmallPhone ? 180 : isMobile ? 220 : width < 960 ? 270 : isTablet ? 310 : 370;
+  const imageSize = circleSize - 20;
+  const stackHero = !isWideLayout;
 
   return (
     <View style={[styles.container, isMobile && styles.containerMobile]}>
-      <View style={[styles.heroRow, isMobile && styles.heroRowMobile]}>
+      <View style={[styles.heroRow, stackHero && styles.heroRowMobile]}>
         {/* Left Column: Greeting, Name, Big Orange Title, Socials, CTAs, Stats */}
         <View style={styles.textColumn}>
           <Text style={styles.greeting}>Hi I am</Text>
@@ -39,7 +40,13 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
           <Text
             style={[
               styles.roleTitle,
-              isMobile ? styles.roleTitleMobile : isTablet ? styles.roleTitleTablet : styles.roleTitleDesktop,
+              isSmallPhone
+                ? styles.roleTitleSmall
+                : isMobile
+                  ? styles.roleTitleMobile
+                  : isTablet
+                    ? styles.roleTitleTablet
+                    : styles.roleTitleDesktop,
             ]}
           >
             AI &amp; Software Developer
@@ -112,7 +119,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
         </View>
 
         {/* Right Column: Large Dark Circle with Profile Portrait */}
-        <View style={[styles.photoColumn, isMobile && styles.photoColumnMobile]}>
+        <View style={[styles.photoColumn, stackHero && styles.photoColumnMobile]}>
           <View
             style={[
               styles.circleBackdrop,
@@ -203,6 +210,11 @@ const styles = StyleSheet.create({
     lineHeight: 42,
     letterSpacing: -0.8,
   },
+  roleTitleSmall: {
+    fontSize: 30,
+    lineHeight: 36,
+    letterSpacing: -0.6,
+  },
   subtitle: {
     fontFamily: FONTS.sans,
     fontSize: 15,
@@ -258,6 +270,7 @@ const styles = StyleSheet.create({
   },
   statsBar: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     backgroundColor: COLORS.bgElevated,
     borderRadius: RADIUS.md,
@@ -265,7 +278,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.glassBorder,
     paddingVertical: 18,
     paddingHorizontal: 22,
-    gap: 22,
+    gap: 20,
     alignSelf: 'flex-start',
   },
   statsBarMobile: {

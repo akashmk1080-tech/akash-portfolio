@@ -8,7 +8,7 @@ import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
 
 export function SkillsSection() {
-  const { isMobile } = useResponsive();
+  const { isTwoColumn } = useResponsive();
 
   return (
     <View>
@@ -22,7 +22,7 @@ export function SkillsSection() {
         {SKILL_CATEGORIES.map((category) => (
           <GlassCard
             key={category.id}
-            style={[styles.card, isMobile ? styles.cardMobile : styles.cardDesktop]}
+            style={[styles.card, isTwoColumn ? styles.cardDesktop : styles.cardMobile]}
           >
             <View style={styles.cardHeader}>
               <View style={styles.iconBox}>

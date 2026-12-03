@@ -8,7 +8,7 @@ import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
 
 export function ProjectsSection() {
-  const { isMobile } = useResponsive();
+  const { isTwoColumn } = useResponsive();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredLinkKey, setHoveredLinkKey] = useState<string | null>(null);
 
@@ -44,7 +44,7 @@ export function ProjectsSection() {
               onPress={() => handleCardPress(project)}
               style={[
                 styles.card,
-                isMobile ? styles.cardMobile : styles.cardDesktop,
+                isTwoColumn ? styles.cardDesktop : styles.cardMobile,
                 isExpanded && styles.cardSelected,
               ]}
             >

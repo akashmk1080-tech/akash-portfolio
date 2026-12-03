@@ -18,7 +18,7 @@ import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
 
 export function ContactFooterSection() {
-  const { isMobile } = useResponsive();
+  const { isMobile, isWideLayout } = useResponsive();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -68,7 +68,7 @@ export function ContactFooterSection() {
         subtitle="Open to SWE & AI Internship opportunities, collaborations, and interesting technical conversations."
       />
 
-      <View style={[styles.grid, isMobile && styles.gridMobile]}>
+      <View style={[styles.grid, !isWideLayout && styles.gridMobile]}>
         {/* Direct Recruiter Links */}
         <View style={styles.linksColumn}>
           <GlassCard interactive={false} style={styles.infoCard}>
@@ -193,7 +193,7 @@ export function ContactFooterSection() {
               icon="send-outline"
               variant="primary"
               onPress={handleSubmit}
-              style={styles.submitButton}
+              style={[styles.submitButton, isMobile && styles.submitButtonMobile]}
             />
           </GlassCard>
         </View>
@@ -358,6 +358,10 @@ const styles = StyleSheet.create({
   submitButton: {
     marginTop: 4,
     alignSelf: 'flex-start',
+  },
+  submitButtonMobile: {
+    width: '100%',
+    alignSelf: 'stretch',
   },
   footer: {
     marginTop: 64,

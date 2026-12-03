@@ -7,7 +7,7 @@ import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
 
 export function AboutSection() {
-  const { isMobile } = useResponsive();
+  const { isMobile, isWideLayout } = useResponsive();
 
   return (
     <View>
@@ -17,8 +17,8 @@ export function AboutSection() {
         subtitle="Bridging Agentic AI workflows, applied machine learning, and cross-platform product engineering."
       />
 
-      <GlassCard interactive={false} style={styles.card}>
-        <View style={[styles.grid, isMobile && styles.gridMobile]}>
+      <GlassCard interactive={false} style={[styles.card, isMobile && styles.cardMobile]}>
+        <View style={[styles.grid, !isWideLayout && styles.gridMobile]}>
           <View style={styles.bioColumn}>
             {PROFILE.aboutParagraphs.map((paragraph, index) => (
               <Text key={index} style={styles.paragraph}>
@@ -27,7 +27,7 @@ export function AboutSection() {
             ))}
           </View>
 
-          <View style={[styles.highlightsColumn, isMobile && styles.highlightsColumnMobile]}>
+          <View style={[styles.highlightsColumn, !isWideLayout && styles.highlightsColumnMobile]}>
             {PROFILE.highlights.map((item) => (
               <View key={item.label} style={styles.highlightBox}>
                 <Text style={styles.highlightLabel}>{item.label}</Text>
@@ -44,6 +44,9 @@ export function AboutSection() {
 const styles = StyleSheet.create({
   card: {
     padding: 28,
+  },
+  cardMobile: {
+    padding: 20,
   },
   grid: {
     flexDirection: 'row',

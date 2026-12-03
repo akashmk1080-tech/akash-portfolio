@@ -8,7 +8,7 @@ import { GlassCard } from './GlassCard';
 import { SectionHeader } from './SectionHeader';
 
 export function EducationSection() {
-  const { isMobile } = useResponsive();
+  const { isTwoColumn, isSmallPhone } = useResponsive();
 
   return (
     <View>
@@ -21,7 +21,7 @@ export function EducationSection() {
       <View style={styles.list}>
         {EDUCATION.map((item) => (
           <GlassCard key={item.id} style={styles.card}>
-            <View style={[styles.row, isMobile && styles.rowMobile]}>
+            <View style={[styles.row, !isTwoColumn && styles.rowMobile]}>
               <View style={styles.leftGroup}>
                 <View style={styles.iconBox}>
                   <Ionicons name={item.icon} size={22} color={COLORS.accent} />
@@ -33,7 +33,12 @@ export function EducationSection() {
                 </View>
               </View>
 
-              <View style={[styles.periodPill, isMobile && styles.periodPillMobile]}>
+              <View
+                style={[
+                  styles.periodPill,
+                  !isTwoColumn && !isSmallPhone && styles.periodPillMobile,
+                ]}
+              >
                 <Text style={styles.periodText}>{item.period}</Text>
               </View>
             </View>

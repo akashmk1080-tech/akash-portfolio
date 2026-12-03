@@ -22,7 +22,7 @@ const NAV_ITEMS: { key: SectionKey; label: string }[] = [
 ];
 
 export function Navbar({ onNavigate, activeSection }: NavbarProps) {
-  const { isMobile, horizontalPadding } = useResponsive();
+  const { isSmallPhone, isCompactNav, horizontalPadding } = useResponsive();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const [hireHovered, setHireHovered] = useState(false);
@@ -42,11 +42,13 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
           accessibilityLabel="Scroll to top"
           style={styles.brand}
         >
-          <Text style={styles.brandLogo}>{PROFILE.name.toUpperCase()}</Text>
+          <Text style={[styles.brandLogo, isSmallPhone && styles.brandLogoSmall]}>
+            {PROFILE.name.toUpperCase()}
+          </Text>
         </Pressable>
 
-        {/* Center: Clean Nav Links (Desktop/Tablet) */}
-        {!isMobile ? (
+        {/* Center: Clean Nav Links (Desktop) */}
+        {!isCompactNav ? (
           <View style={styles.navLinks}>
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.key;
@@ -75,7 +77,7 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
         ) : null}
 
         {/* Right: Hire Me CTA or Mobile Menu Toggle */}
-        {isMobile ? (
+        {isCompactNav ? (
           <View style={styles.mobileRightGroup}>
             <Pressable
               onPress={() => handlePress('contact')}
@@ -114,7 +116,7 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
         )}
       </View>
 
-      {isMobile && menuOpen ? (
+      {isCompactNav && menuOpen ? (
         <View style={[styles.mobileMenu, webGlassStyle]}>
           {NAV_ITEMS.map((item) => (
             <Pressable
@@ -171,6 +173,10 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: COLORS.accent,
     letterSpacing: 1.2,
+  },
+  brandLogoSmall: {
+    fontSize: 17,
+    letterSpacing: 0.8,
   },
   navLinks: {
     flexDirection: 'row',
