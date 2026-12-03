@@ -48,8 +48,8 @@ export function ActionButton({
       {icon ? (
         <Ionicons
           name={icon}
-          size={17}
-          color={isPrimary ? COLORS.bgPrimary : COLORS.cyan}
+          size={16}
+          color={isPrimary ? '#FFFFFF' : COLORS.textSecondary}
         />
       ) : null}
     </Pressable>
@@ -62,26 +62,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    paddingHorizontal: 20,
-    paddingVertical: 13,
-    borderRadius: RADIUS.md,
+    paddingHorizontal: 22,
+    paddingVertical: 12,
+    borderRadius: RADIUS.sm,
     borderWidth: 1,
   },
   primary: {
-    backgroundColor: COLORS.cyan,
-    borderColor: COLORS.cyan,
+    backgroundColor: COLORS.accent,
+    borderColor: COLORS.accent,
   },
   primaryHover: {
-    backgroundColor: '#67E8F9',
-    borderColor: '#67E8F9',
+    backgroundColor: COLORS.accentLight,
+    borderColor: COLORS.accentLight,
   },
   secondary: {
-    backgroundColor: 'rgba(15, 23, 42, 0.72)',
-    borderColor: COLORS.glassBorder,
+    backgroundColor: 'transparent',
+    borderColor: 'rgba(255, 255, 255, 0.25)',
   },
   secondaryHover: {
-    backgroundColor: 'rgba(30, 41, 59, 0.85)',
-    borderColor: COLORS.cyanBorder,
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    borderColor: COLORS.accentBorder,
   },
   webHoverLift: {
     transform: [{ translateY: -2 }],
@@ -95,13 +95,13 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: FONTS.sans,
-    fontSize: 15,
+    fontSize: 14.5,
     fontWeight: '600',
   },
   primaryLabel: {
-    color: COLORS.bgPrimary,
+    color: '#FFFFFF',
   },
   secondaryLabel: {
-    color: COLORS.textPrimary,
+    color: COLORS.textSecondary,
   },
 });

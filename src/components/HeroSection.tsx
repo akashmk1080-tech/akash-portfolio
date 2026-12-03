@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Linking, Platform, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { Image, Linking, Platform, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS, RADIUS, webGlassStyle, webTransitionStyle } from '../constants/theme';
+import { COLORS, FONTS, RADIUS, webTransitionStyle } from '../constants/theme';
 import { PROFILE, SOCIAL_LINKS } from '../data/portfolio';
 import { useResponsive } from '../hooks/useResponsive';
 import { ActionButton } from './ActionButton';
@@ -11,6 +11,12 @@ interface HeroSectionProps {
   onContactMe: () => void;
 }
 
+const HERO_STATS = [
+  { value: '3rd Sem', label: 'B.E. AI & ML · KSIT' },
+  { value: '4+', label: 'Featured Projects' },
+  { value: 'Open', label: 'SWE & AI Internships' },
+];
+
 export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
   const { isMobile, isTablet } = useResponsive();
   const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
@@ -19,84 +25,115 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
     Linking.openURL(url).catch(() => {});
   };
 
+  const circleSize = isMobile ? 230 : isTablet ? 300 : 380;
+  const imageSize = isMobile ? 214 : isTablet ? 280 : 356;
+
   return (
     <View style={[styles.container, isMobile && styles.containerMobile]}>
-      {/* Availability Badge */}
-      <View style={[styles.badge, webGlassStyle]}>
-        <View style={styles.pulseDotOuter}>
-          <View style={styles.pulseDotInner} />
+      <View style={[styles.heroRow, isMobile && styles.heroRowMobile]}>
+        {/* Left Column: Greeting, Name, Big Orange Title, Socials, CTAs, Stats */}
+        <View style={styles.textColumn}>
+          <Text style={styles.greeting}>Hi I am</Text>
+          <Text style={[styles.name, isMobile && styles.nameMobile]}>{PROFILE.name}</Text>
+
+          <Text
+            style={[
+              styles.roleTitle,
+              isMobile ? styles.roleTitleMobile : isTablet ? styles.roleTitleTablet : styles.roleTitleDesktop,
+            ]}
+          >
+            AI &amp; Software Developer
+          </Text>
+
+          <Text style={[styles.subtitle, isMobile && styles.subtitleMobile]}>
+            {PROFILE.headline} · {PROFILE.location}
+          </Text>
+
+          {/* Circular Social Icon Links */}
+          <View style={styles.socialGroup}>
+            {SOCIAL_LINKS.map((item) => {
+              const isHovered = hoveredSocial === item.id;
+              return (
+                <Pressable
+                  key={item.id}
+                  onPress={() => openExternal(item.url)}
+                  onHoverIn={() => setHoveredSocial(item.id)}
+                  onHoverOut={() => setHoveredSocial(null)}
+                  accessibilityRole="link"
+                  accessibilityLabel={item.label}
+                  style={({ pressed }) => [
+                    styles.socialIconBtn,
+                    webTransitionStyle,
+                    isHovered && styles.socialIconBtnHover,
+                    isHovered && Platform.OS === 'web' && styles.webHoverLift,
+                    pressed && styles.socialIconBtnPressed,
+                  ]}
+                >
+                  <Ionicons
+                    name={item.icon}
+                    size={18}
+                    color={isHovered ? COLORS.accent : COLORS.textSecondary}
+                  />
+                </Pressable>
+              );
+            })}
+          </View>
+
+          {/* Two Side-by-Side CTA Buttons */}
+          <View style={[styles.ctaGroup, isMobile && styles.ctaGroupMobile]}>
+            <ActionButton
+              label="View Projects"
+              variant="primary"
+              onPress={onViewProjects}
+              style={isMobile ? styles.fullWidthButton : undefined}
+            />
+            <ActionButton
+              label="Contact Me"
+              variant="secondary"
+              onPress={onContactMe}
+              style={isMobile ? styles.fullWidthButton : undefined}
+            />
+          </View>
+
+          {/* 3-Column Dark Stat Bar */}
+          <View style={[styles.statsBar, isMobile && styles.statsBarMobile]}>
+            {HERO_STATS.map((stat, index) => (
+              <React.Fragment key={stat.label}>
+                <View style={styles.statItem}>
+                  <Text style={styles.statValue}>{stat.value}</Text>
+                  <Text style={styles.statLabel}>{stat.label}</Text>
+                </View>
+                {index < HERO_STATS.length - 1 && !isMobile ? (
+                  <View style={styles.statDivider} />
+                ) : null}
+              </React.Fragment>
+            ))}
+          </View>
         </View>
-        <Text style={styles.badgeText}>{PROFILE.availability}</Text>
-      </View>
 
-      {/* Name */}
-      <Text
-        style={[
-          styles.name,
-          isMobile ? styles.nameMobile : isTablet ? styles.nameTablet : styles.nameDesktop,
-        ]}
-      >
-        {PROFILE.name}
-      </Text>
-
-      {/* Headline */}
-      <Text style={[styles.headline, isMobile && styles.headlineMobile]}>
-        {PROFILE.headline}
-      </Text>
-
-      {/* Location */}
-      <View style={styles.locationRow}>
-        <Ionicons name="location-outline" size={16} color={COLORS.cyan} />
-        <Text style={styles.locationText}>{PROFILE.location}</Text>
-      </View>
-
-      {/* CTA Buttons & Social Icons */}
-      <View style={[styles.actionsRow, isMobile && styles.actionsRowMobile]}>
-        <View style={[styles.ctaGroup, isMobile && styles.ctaGroupMobile]}>
-          <ActionButton
-            label="View Projects"
-            icon="arrow-forward-outline"
-            variant="primary"
-            onPress={onViewProjects}
-            style={isMobile ? styles.fullWidthButton : undefined}
-          />
-          <ActionButton
-            label="Contact Me"
-            icon="chatbubble-ellipses-outline"
-            variant="secondary"
-            onPress={onContactMe}
-            style={isMobile ? styles.fullWidthButton : undefined}
-          />
-        </View>
-
-        <View style={styles.socialGroup}>
-          {SOCIAL_LINKS.map((item) => {
-            const isHovered = hoveredSocial === item.id;
-            return (
-              <Pressable
-                key={item.id}
-                onPress={() => openExternal(item.url)}
-                onHoverIn={() => setHoveredSocial(item.id)}
-                onHoverOut={() => setHoveredSocial(null)}
-                accessibilityRole="link"
-                accessibilityLabel={item.label}
-                style={({ pressed }) => [
-                  styles.socialIconBtn,
-                  webGlassStyle,
-                  webTransitionStyle,
-                  isHovered && styles.socialIconBtnHover,
-                  isHovered && Platform.OS === 'web' && styles.webHoverLift,
-                  pressed && styles.socialIconBtnPressed,
-                ]}
-              >
-                <Ionicons
-                  name={item.icon}
-                  size={20}
-                  color={isHovered ? COLORS.cyan : COLORS.textSecondary}
-                />
-              </Pressable>
-            );
-          })}
+        {/* Right Column: Large Dark Circle with Profile Portrait */}
+        <View style={[styles.photoColumn, isMobile && styles.photoColumnMobile]}>
+          <View
+            style={[
+              styles.circleBackdrop,
+              {
+                width: circleSize,
+                height: circleSize,
+                borderRadius: circleSize / 2,
+              },
+            ]}
+          >
+            <Image
+              source={require('../../assets/profile.jpg')}
+              accessibilityLabel={`${PROFILE.name} profile photo`}
+              style={{
+                width: imageSize,
+                height: imageSize,
+                borderRadius: imageSize / 2,
+              }}
+              resizeMode="cover"
+            />
+          </View>
         </View>
       </View>
     </View>
@@ -105,138 +142,175 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 56,
-    paddingBottom: 24,
-    maxWidth: 820,
+    paddingTop: 48,
+    paddingBottom: 16,
+    width: '100%',
   },
   containerMobile: {
-    paddingTop: 28,
-    paddingBottom: 12,
+    paddingTop: 24,
+    paddingBottom: 8,
   },
-  badge: {
-    alignSelf: 'flex-start',
+  heroRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: RADIUS.pill,
-    backgroundColor: COLORS.emeraldSoft,
-    borderWidth: 1,
-    borderColor: COLORS.emeraldBorder,
-    marginBottom: 24,
+    justifyContent: 'space-between',
+    gap: 44,
   },
-  pulseDotOuter: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: 'rgba(16, 185, 129, 0.28)',
-    alignItems: 'center',
-    justifyContent: 'center',
+  heroRowMobile: {
+    flexDirection: 'column-reverse',
+    alignItems: 'flex-start',
+    gap: 28,
   },
-  pulseDotInner: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: COLORS.emerald,
+  textColumn: {
+    flex: 1.15,
+    maxWidth: 620,
   },
-  badgeText: {
-    fontFamily: FONTS.mono,
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#6EE7B7',
-    letterSpacing: 0.3,
+  greeting: {
+    fontFamily: FONTS.sans,
+    fontSize: 18,
+    fontWeight: '500',
+    color: COLORS.textMuted,
+    marginBottom: 6,
   },
   name: {
     fontFamily: FONTS.sans,
-    fontWeight: '800',
-    color: COLORS.textPrimary,
-    letterSpacing: -1.6,
-    marginBottom: 14,
-  },
-  nameDesktop: {
-    fontSize: 64,
-    lineHeight: 70,
-  },
-  nameTablet: {
-    fontSize: 52,
-    lineHeight: 58,
+    fontSize: 28,
+    fontWeight: '700',
+    color: COLORS.textSecondary,
+    letterSpacing: -0.4,
+    marginBottom: 8,
   },
   nameMobile: {
-    fontSize: 40,
-    lineHeight: 46,
-    letterSpacing: -1.0,
+    fontSize: 24,
   },
-  headline: {
+  roleTitle: {
     fontFamily: FONTS.sans,
-    fontSize: 21,
-    lineHeight: 30,
-    fontWeight: '500',
-    color: COLORS.textSecondary,
-    marginBottom: 16,
+    fontWeight: '800',
+    color: COLORS.accent,
+    letterSpacing: -1.4,
+    marginBottom: 14,
   },
-  headlineMobile: {
-    fontSize: 17,
-    lineHeight: 25,
+  roleTitleDesktop: {
+    fontSize: 56,
+    lineHeight: 62,
   },
-  locationRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginBottom: 32,
+  roleTitleTablet: {
+    fontSize: 44,
+    lineHeight: 50,
   },
-  locationText: {
+  roleTitleMobile: {
+    fontSize: 36,
+    lineHeight: 42,
+    letterSpacing: -0.8,
+  },
+  subtitle: {
     fontFamily: FONTS.sans,
-    fontSize: 14,
+    fontSize: 15,
+    lineHeight: 23,
     color: COLORS.textMuted,
-    fontWeight: '500',
+    marginBottom: 22,
+    maxWidth: 540,
   },
-  actionsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: 18,
-  },
-  actionsRowMobile: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-    gap: 16,
-  },
-  ctaGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  ctaGroupMobile: {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-  },
-  fullWidthButton: {
-    width: '100%',
+  subtitleMobile: {
+    fontSize: 14,
+    lineHeight: 21,
   },
   socialGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
+    marginBottom: 26,
   },
   socialIconBtn: {
-    width: 46,
-    height: 46,
-    borderRadius: RADIUS.md,
-    backgroundColor: COLORS.glassBg,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: COLORS.bgElevated,
     borderWidth: 1,
-    borderColor: COLORS.glassBorder,
+    borderColor: 'rgba(255, 255, 255, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   socialIconBtnHover: {
-    borderColor: COLORS.cyanBorder,
-    backgroundColor: COLORS.cyanSoft,
+    borderColor: COLORS.accent,
+    backgroundColor: COLORS.accentSoft,
   },
   webHoverLift: {
     transform: [{ translateY: -2 }],
   } as unknown as ViewStyle,
   socialIconBtnPressed: {
     transform: [{ scale: 0.96 }],
+  },
+  ctaGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    marginBottom: 34,
+  },
+  ctaGroupMobile: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    width: '100%',
+    gap: 12,
+  },
+  fullWidthButton: {
+    width: '100%',
+  },
+  statsBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: COLORS.bgElevated,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    borderColor: COLORS.glassBorder,
+    paddingVertical: 18,
+    paddingHorizontal: 22,
+    gap: 22,
+    alignSelf: 'flex-start',
+  },
+  statsBarMobile: {
+    width: '100%',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: 14,
+  },
+  statItem: {
+    gap: 4,
+  },
+  statValue: {
+    fontFamily: FONTS.sans,
+    fontSize: 20,
+    fontWeight: '700',
+    color: COLORS.accent,
+  },
+  statLabel: {
+    fontFamily: FONTS.sans,
+    fontSize: 13,
+    fontWeight: '500',
+    color: COLORS.textSecondary,
+  },
+  statDivider: {
+    width: 1,
+    height: 36,
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+  },
+  photoColumn: {
+    flex: 0.95,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  photoColumnMobile: {
+    width: '100%',
+    alignItems: 'center',
+  },
+  circleBackdrop: {
+    backgroundColor: '#1E1E1E',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.06)',
+    ...(Platform.OS === 'web'
+      ? ({ boxShadow: '0 24px 60px -18px rgba(0, 0, 0, 0.75)' } as object)
+      : {}),
   },
 });

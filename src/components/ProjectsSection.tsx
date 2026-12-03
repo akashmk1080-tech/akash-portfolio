@@ -38,7 +38,7 @@ export function ProjectsSection() {
             >
               <View style={styles.topRow}>
                 <View style={styles.iconBox}>
-                  <Ionicons name={project.icon} size={22} color={COLORS.cyan} />
+                  <Ionicons name={project.icon} size={22} color={COLORS.accent} />
                 </View>
                 <View style={styles.categoryPill}>
                   <Text style={styles.categoryText}>{project.category}</Text>
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   cardSelected: {
-    borderColor: COLORS.cyanBorder,
+    borderColor: COLORS.accentBorder,
   },
   topRow: {
     flexDirection: 'row',
@@ -106,9 +106,9 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: COLORS.cyanSoft,
+    backgroundColor: COLORS.accentSoft,
     borderWidth: 1,
-    borderColor: COLORS.cyanBorder,
+    borderColor: COLORS.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 5,
     borderRadius: RADIUS.pill,
-    backgroundColor: 'rgba(148, 163, 184, 0.08)',
+    backgroundColor: 'rgba(255, 255, 255, 0.04)',
     borderWidth: 1,
     borderColor: COLORS.glassBorder,
   },
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.mono,
     fontSize: 11,
     fontWeight: '600',
-    color: COLORS.cyan,
+    color: COLORS.accent,
   },
   body: {
     gap: 8,
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     width: 5,
     height: 5,
     borderRadius: 2.5,
-    backgroundColor: COLORS.cyan,
+    backgroundColor: COLORS.accent,
   },
   highlightText: {
     fontFamily: FONTS.sans,
@@ -170,10 +170,10 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingTop: 6,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(148, 163, 184, 0.1)',
+    borderTopColor: 'rgba(255, 255, 255, 0.08)',
   },
   techTag: {
-    backgroundColor: 'rgba(7, 11, 20, 0.72)',
+    backgroundColor: COLORS.bgPrimary,
     borderWidth: 1,
     borderColor: COLORS.glassBorder,
     borderRadius: RADIUS.sm,

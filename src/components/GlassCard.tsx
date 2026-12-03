@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Platform, Pressable, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import { COLORS, RADIUS, webGlassStyle, webTransitionStyle } from '../constants/theme';
+import { COLORS, RADIUS, webTransitionStyle } from '../constants/theme';
 
 interface GlassCardProps {
   children: React.ReactNode;
@@ -19,7 +19,6 @@ export function GlassCard({
 
   const cardStyle: StyleProp<ViewStyle> = [
     styles.card,
-    webGlassStyle,
     webTransitionStyle,
     interactive && hovered && styles.cardHovered,
     interactive && hovered && Platform.OS === 'web' && styles.webHoverLift,
@@ -59,7 +58,7 @@ const styles = StyleSheet.create({
   },
   webHoverLift: {
     transform: [{ translateY: -3 }],
-    boxShadow: '0 16px 40px -14px rgba(34, 211, 238, 0.16)',
+    boxShadow: '0 16px 40px -14px rgba(253, 111, 0, 0.18)',
   } as unknown as ViewStyle,
   cardPressed: {
     opacity: 0.92,

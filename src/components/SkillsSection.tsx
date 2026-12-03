@@ -26,7 +26,7 @@ export function SkillsSection() {
           >
             <View style={styles.cardHeader}>
               <View style={styles.iconBox}>
-                <Ionicons name={category.icon} size={20} color={COLORS.cyan} />
+                <Ionicons name={category.icon} size={20} color={COLORS.accent} />
               </View>
               <Text style={styles.categoryTitle}>{category.title}</Text>
             </View>
@@ -72,9 +72,9 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 10,
-    backgroundColor: COLORS.cyanSoft,
+    backgroundColor: COLORS.accentSoft,
     borderWidth: 1,
-    borderColor: COLORS.cyanBorder,
+    borderColor: COLORS.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   badge: {
-    backgroundColor: 'rgba(7, 11, 20, 0.65)',
+    backgroundColor: COLORS.bgPrimary,
     borderWidth: 1,
     borderColor: COLORS.glassBorder,
     borderRadius: RADIUS.sm,

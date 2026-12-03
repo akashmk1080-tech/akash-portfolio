@@ -35,14 +35,14 @@ const styles = StyleSheet.create({
     width: 22,
     height: 2,
     borderRadius: 2,
-    backgroundColor: COLORS.cyan,
+    backgroundColor: COLORS.accent,
   },
   eyebrow: {
     fontFamily: FONTS.mono,
     fontSize: 12,
     fontWeight: '600',
     letterSpacing: 1.8,
-    color: COLORS.cyan,
+    color: COLORS.accent,
   },
   title: {
     fontFamily: FONTS.sans,

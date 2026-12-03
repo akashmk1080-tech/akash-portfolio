@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     flex: undefined,
   },
   highlightBox: {
-    backgroundColor: 'rgba(7, 11, 20, 0.55)',
+    backgroundColor: COLORS.bgPrimary,
     borderWidth: 1,
     borderColor: COLORS.glassBorder,
     borderRadius: RADIUS.md,
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: 1.2,
     textTransform: 'uppercase',
-    color: COLORS.cyan,
+    color: COLORS.accent,
   },
   highlightValue: {
     fontFamily: FONTS.sans,

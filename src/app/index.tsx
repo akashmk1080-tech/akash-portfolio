@@ -70,15 +70,14 @@ export default function PortfolioScreen() {
         />
       </Head>
 
-      {/* Ambient dark navy & cyan background */}
+      {/* Matte charcoal background with subtle warm orange ambient glow */}
       <LinearGradient
-        colors={['#070B14', '#0B1120', '#070B14']}
+        colors={['#121212', '#141414', '#121212']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={StyleSheet.absoluteFill}
       />
-      <View pointerEvents="none" style={styles.glowTopRight} />
-      <View pointerEvents="none" style={styles.glowMidLeft} />
+      <View pointerEvents="none" style={styles.glowHeroLeft} />
 
       <ScrollView
         ref={scrollRef}
@@ -162,24 +161,14 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: SPACING.maxWidth,
   },
-  glowTopRight: {
+  glowHeroLeft: {
     position: 'absolute',
-    top: -120,
-    right: -120,
-    width: 420,
-    height: 420,
-    borderRadius: 210,
-    backgroundColor: 'rgba(34, 211, 238, 0.08)',
-    ...(Platform.OS === 'web' ? ({ filter: 'blur(90px)' } as object) : {}),
-  },
-  glowMidLeft: {
-    position: 'absolute',
-    top: 520,
-    left: -160,
-    width: 380,
-    height: 380,
-    borderRadius: 190,
-    backgroundColor: 'rgba(6, 182, 212, 0.05)',
-    ...(Platform.OS === 'web' ? ({ filter: 'blur(90px)' } as object) : {}),
+    top: 80,
+    left: 40,
+    width: 460,
+    height: 460,
+    borderRadius: 230,
+    backgroundColor: 'rgba(253, 111, 0, 0.07)',
+    ...(Platform.OS === 'web' ? ({ filter: 'blur(110px)' } as object) : {}),
   },
 });

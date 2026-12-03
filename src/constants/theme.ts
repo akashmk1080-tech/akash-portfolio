@@ -1,22 +1,22 @@
 import { Platform, ViewStyle } from 'react-native';
 
 export const COLORS = {
-  bgPrimary: '#070B14',
-  bgSecondary: '#0B1120',
-  bgElevated: '#0F172A',
-  glassBg: 'rgba(15, 23, 42, 0.65)',
-  glassBgHover: 'rgba(15, 23, 42, 0.85)',
-  glassBorder: 'rgba(148, 163, 184, 0.14)',
-  glassBorderHover: 'rgba(34, 211, 238, 0.45)',
-  textPrimary: '#F8FAFC',
-  textSecondary: '#CBD5E1',
-  textMuted: '#94A3B8',
-  textSubtle: '#64748B',
-  cyan: '#22D3EE',
-  cyanDark: '#06B6D4',
-  cyanDeep: '#0891B2',
-  cyanSoft: 'rgba(34, 211, 238, 0.12)',
-  cyanBorder: 'rgba(34, 211, 238, 0.28)',
+  bgPrimary: '#121212',
+  bgSecondary: '#161616',
+  bgElevated: '#1B1B1B',
+  glassBg: '#1B1B1B',
+  glassBgHover: '#222222',
+  glassBorder: 'rgba(255, 255, 255, 0.09)',
+  glassBorderHover: 'rgba(253, 111, 0, 0.5)',
+  textPrimary: '#FFFFFF',
+  textSecondary: '#D4D4D4',
+  textMuted: '#9A9A9A',
+  textSubtle: '#737373',
+  accent: '#FD6F00',
+  accentDark: '#E45D00',
+  accentLight: '#FF8524',
+  accentSoft: 'rgba(253, 111, 0, 0.14)',
+  accentBorder: 'rgba(253, 111, 0, 0.38)',
   emerald: '#10B981',
   emeraldSoft: 'rgba(16, 185, 129, 0.14)',
   emeraldBorder: 'rgba(16, 185, 129, 0.35)',
@@ -31,15 +31,15 @@ export const SPACING = {
   lg: 24,
   xl: 32,
   xxl: 48,
-  sectionGap: 88,
+  sectionGap: 84,
   sectionGapMobile: 56,
-  maxWidth: 1120,
+  maxWidth: 1140,
 } as const;
 
 export const RADIUS = {
   sm: 8,
-  md: 14,
-  lg: 20,
+  md: 10,
+  lg: 16,
   pill: 9999,
 } as const;
 
@@ -61,8 +61,8 @@ export const FONTS = {
 export const webGlassStyle: ViewStyle =
   Platform.OS === 'web'
     ? ({
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
       } as unknown as ViewStyle)
     : {};
 

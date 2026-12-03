@@ -95,7 +95,7 @@ export function ContactFooterSection() {
                     ]}
                   >
                     <View style={styles.linkIconBox}>
-                      <Ionicons name={item.icon} size={20} color={COLORS.cyan} />
+                      <Ionicons name={item.icon} size={20} color={COLORS.accent} />
                     </View>
                     <View style={styles.linkTextGroup}>
                       <Text style={styles.linkLabel}>{item.label}</Text>
@@ -106,7 +106,7 @@ export function ContactFooterSection() {
                     <Ionicons
                       name="open-outline"
                       size={16}
-                      color={isHovered ? COLORS.cyan : COLORS.textSubtle}
+                      color={isHovered ? COLORS.accent : COLORS.textSubtle}
                     />
                   </Pressable>
                 );
@@ -251,13 +251,13 @@ const styles = StyleSheet.create({
     gap: 14,
     padding: 14,
     borderRadius: RADIUS.md,
-    backgroundColor: 'rgba(7, 11, 20, 0.65)',
+    backgroundColor: COLORS.bgPrimary,
     borderWidth: 1,
     borderColor: COLORS.glassBorder,
   },
   linkRowHovered: {
-    borderColor: COLORS.cyanBorder,
-    backgroundColor: COLORS.cyanSoft,
+    borderColor: COLORS.accentBorder,
+    backgroundColor: COLORS.accentSoft,
   },
   linkRowPressed: {
     opacity: 0.88,
@@ -266,9 +266,9 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: COLORS.cyanSoft,
+    backgroundColor: COLORS.accentSoft,
     borderWidth: 1,
-    borderColor: COLORS.cyanBorder,
+    borderColor: COLORS.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   input: {
-    backgroundColor: 'rgba(7, 11, 20, 0.72)',
+    backgroundColor: COLORS.bgPrimary,
     borderWidth: 1,
     borderColor: COLORS.glassBorder,
     borderRadius: RADIUS.sm,
@@ -364,7 +364,7 @@ const styles = StyleSheet.create({
     paddingTop: 24,
     paddingBottom: 12,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(148, 163, 184, 0.12)',
+    borderTopColor: 'rgba(255, 255, 255, 0.08)',
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',

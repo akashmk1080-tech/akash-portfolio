@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONTS, RADIUS, SPACING, webGlassStyle, webTransitionStyle } from '../constants/theme';
 import { PROFILE } from '../data/portfolio';
@@ -13,17 +13,19 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS: { key: SectionKey; label: string }[] = [
-  { key: 'about', label: 'About' },
+  { key: 'hero', label: 'Home' },
+  { key: 'about', label: 'About me' },
   { key: 'skills', label: 'Skills' },
-  { key: 'projects', label: 'Projects' },
+  { key: 'projects', label: 'Portfolio' },
   { key: 'education', label: 'Education' },
-  { key: 'contact', label: 'Contact' },
+  { key: 'contact', label: 'Contact me' },
 ];
 
 export function Navbar({ onNavigate, activeSection }: NavbarProps) {
   const { isMobile, horizontalPadding } = useResponsive();
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const [hireHovered, setHireHovered] = useState(false);
 
   const handlePress = (key: SectionKey) => {
     setMenuOpen(false);
@@ -31,34 +33,20 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
   };
 
   return (
-    <View style={[styles.wrapper, { paddingHorizontal: horizontalPadding }]}>
-      <View style={[styles.bar, webGlassStyle]}>
+    <View style={[styles.wrapper, webGlassStyle, { paddingHorizontal: horizontalPadding }]}>
+      <View style={styles.bar}>
+        {/* Left: Bold Orange Brand */}
         <Pressable
           onPress={() => handlePress('hero')}
           accessibilityRole="button"
           accessibilityLabel="Scroll to top"
           style={styles.brand}
         >
-          <View style={styles.logoBadge}>
-            <Text style={styles.logoText}>{PROFILE.initials}</Text>
-          </View>
-          <Text style={styles.brandName}>{PROFILE.name}</Text>
+          <Text style={styles.brandLogo}>{PROFILE.name.toUpperCase()}</Text>
         </Pressable>
 
-        {isMobile ? (
-          <Pressable
-            onPress={() => setMenuOpen((prev) => !prev)}
-            accessibilityRole="button"
-            accessibilityLabel={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            style={styles.menuButton}
-          >
-            <Ionicons
-              name={menuOpen ? 'close-outline' : 'menu-outline'}
-              size={22}
-              color={COLORS.textPrimary}
-            />
-          </Pressable>
-        ) : (
+        {/* Center: Clean Nav Links (Desktop/Tablet) */}
+        {!isMobile ? (
           <View style={styles.navLinks}>
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.key;
@@ -70,11 +58,7 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
                   onHoverIn={() => setHoveredKey(item.key)}
                   onHoverOut={() => setHoveredKey(null)}
                   accessibilityRole="button"
-                  style={[
-                    styles.navLink,
-                    webTransitionStyle,
-                    (isActive || isHovered) && styles.navLinkActive,
-                  ]}
+                  style={[styles.navLink, webTransitionStyle]}
                 >
                   <Text
                     style={[
@@ -88,6 +72,45 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
               );
             })}
           </View>
+        ) : null}
+
+        {/* Right: Hire Me CTA or Mobile Menu Toggle */}
+        {isMobile ? (
+          <View style={styles.mobileRightGroup}>
+            <Pressable
+              onPress={() => handlePress('contact')}
+              style={styles.hireButtonSmall}
+            >
+              <Text style={styles.hireButtonText}>Hire Me</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => setMenuOpen((prev) => !prev)}
+              accessibilityRole="button"
+              accessibilityLabel={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              style={styles.menuButton}
+            >
+              <Ionicons
+                name={menuOpen ? 'close-outline' : 'menu-outline'}
+                size={22}
+                color={COLORS.textPrimary}
+              />
+            </Pressable>
+          </View>
+        ) : (
+          <Pressable
+            onPress={() => handlePress('contact')}
+            onHoverIn={() => setHireHovered(true)}
+            onHoverOut={() => setHireHovered(false)}
+            accessibilityRole="button"
+            style={[
+              styles.hireButton,
+              webTransitionStyle,
+              hireHovered && styles.hireButtonHover,
+              hireHovered && Platform.OS === 'web' && styles.webHoverLift,
+            ]}
+          >
+            <Text style={styles.hireButtonText}>Hire Me</Text>
+          </Pressable>
         )}
       </View>
 
@@ -102,7 +125,14 @@ export function Navbar({ onNavigate, activeSection }: NavbarProps) {
                 pressed && styles.mobileMenuItemPressed,
               ]}
             >
-              <Text style={styles.mobileMenuText}>{item.label}</Text>
+              <Text
+                style={[
+                  styles.mobileMenuText,
+                  activeSection === item.key && styles.mobileMenuTextActive,
+                ]}
+              >
+                {item.label}
+              </Text>
               <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
             </Pressable>
           ))}
@@ -117,8 +147,10 @@ const styles = StyleSheet.create({
     position: Platform.OS === 'web' ? ('sticky' as unknown as 'relative') : 'relative',
     top: 0,
     zIndex: 50,
-    paddingTop: 14,
-    paddingBottom: 8,
+    backgroundColor: 'rgba(18, 18, 18, 0.88)',
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(255, 255, 255, 0.05)',
+    paddingVertical: 14,
     alignItems: 'center',
   },
   bar: {
@@ -127,73 +159,78 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'rgba(11, 17, 32, 0.78)',
-    borderWidth: 1,
-    borderColor: COLORS.glassBorder,
-    borderRadius: RADIUS.lg,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+    gap: 16,
   },
   brand: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
   },
-  logoBadge: {
-    width: 32,
-    height: 32,
-    borderRadius: 10,
-    backgroundColor: COLORS.cyanSoft,
-    borderWidth: 1,
-    borderColor: COLORS.cyanBorder,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logoText: {
-    fontFamily: FONTS.mono,
-    fontSize: 13,
-    fontWeight: '700',
-    color: COLORS.cyan,
-  },
-  brandName: {
+  brandLogo: {
     fontFamily: FONTS.sans,
-    fontSize: 16,
-    fontWeight: '700',
-    color: COLORS.textPrimary,
-    letterSpacing: -0.3,
+    fontSize: 20,
+    fontWeight: '800',
+    color: COLORS.accent,
+    letterSpacing: 1.2,
   },
   navLinks: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 24,
   },
   navLink: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: RADIUS.sm,
-  },
-  navLinkActive: {
-    backgroundColor: COLORS.cyanSoft,
+    paddingVertical: 6,
   },
   navLinkText: {
     fontFamily: FONTS.sans,
-    fontSize: 14,
+    fontSize: 14.5,
     fontWeight: '500',
     color: COLORS.textMuted,
   },
   navLinkTextActive: {
-    color: COLORS.cyan,
+    color: COLORS.accent,
+    fontWeight: '600',
+  },
+  hireButton: {
+    backgroundColor: COLORS.accent,
+    paddingHorizontal: 22,
+    paddingVertical: 10,
+    borderRadius: RADIUS.sm,
+  },
+  hireButtonSmall: {
+    backgroundColor: COLORS.accent,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: RADIUS.sm,
+  },
+  hireButtonHover: {
+    backgroundColor: COLORS.accentLight,
+  },
+  webHoverLift: {
+    transform: [{ translateY: -1 }],
+  } as unknown as ViewStyle,
+  hireButtonText: {
+    fontFamily: FONTS.sans,
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  mobileRightGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
   },
   menuButton: {
-    padding: 6,
+    padding: 7,
     borderRadius: RADIUS.sm,
-    backgroundColor: 'rgba(148, 163, 184, 0.08)',
+    backgroundColor: COLORS.bgElevated,
+    borderWidth: 1,
+    borderColor: COLORS.glassBorder,
   },
   mobileMenu: {
     width: '100%',
     maxWidth: SPACING.maxWidth,
-    marginTop: 8,
-    backgroundColor: 'rgba(11, 17, 32, 0.94)',
+    marginTop: 12,
+    backgroundColor: COLORS.bgElevated,
     borderWidth: 1,
     borderColor: COLORS.glassBorder,
     borderRadius: RADIUS.md,
@@ -209,12 +246,16 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.sm,
   },
   mobileMenuItemPressed: {
-    backgroundColor: COLORS.cyanSoft,
+    backgroundColor: COLORS.accentSoft,
   },
   mobileMenuText: {
     fontFamily: FONTS.sans,
     fontSize: 15,
     fontWeight: '500',
-    color: COLORS.textPrimary,
+    color: COLORS.textSecondary,
+  },
+  mobileMenuTextActive: {
+    color: COLORS.accent,
+    fontWeight: '600',
   },
 });

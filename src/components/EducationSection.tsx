@@ -24,7 +24,7 @@ export function EducationSection() {
             <View style={[styles.row, isMobile && styles.rowMobile]}>
               <View style={styles.leftGroup}>
                 <View style={styles.iconBox}>
-                  <Ionicons name={item.icon} size={22} color={COLORS.cyan} />
+                  <Ionicons name={item.icon} size={22} color={COLORS.accent} />
                 </View>
                 <View style={styles.textGroup}>
                   <Text style={styles.degree}>{item.degree}</Text>
@@ -71,9 +71,9 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 12,
-    backgroundColor: COLORS.cyanSoft,
+    backgroundColor: COLORS.accentSoft,
     borderWidth: 1,
-    borderColor: COLORS.cyanBorder,
+    borderColor: COLORS.accentBorder,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.sans,
     fontSize: 15,
     fontWeight: '500',
-    color: COLORS.cyan,
+    color: COLORS.accent,
   },
   detail: {
     fontFamily: FONTS.sans,
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: RADIUS.pill,
-    backgroundColor: 'rgba(7, 11, 20, 0.7)',
+    backgroundColor: COLORS.bgPrimary,
     borderWidth: 1,
     borderColor: COLORS.glassBorder,
   },
