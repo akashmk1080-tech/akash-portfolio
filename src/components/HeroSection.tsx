@@ -18,7 +18,7 @@ const HERO_STATS = [
 ];
 
 export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
-  const { isSmallPhone, isMobile, isTablet, isWideLayout, width } = useResponsive();
+  const { isSmallPhone, isMobile, isTablet, isTwoColumn, isWideLayout, width } = useResponsive();
   const [hoveredSocial, setHoveredSocial] = useState<string | null>(null);
 
   const openExternal = (url: string) => {
@@ -28,10 +28,39 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
   const circleSize = isSmallPhone ? 180 : isMobile ? 220 : width < 960 ? 270 : isTablet ? 310 : 370;
   const imageSize = circleSize - 20;
   const stackHero = !isWideLayout;
+  const stackStats = !isTwoColumn;
+
+  const photoElement = (
+    <View style={[styles.photoColumn, stackHero && styles.photoColumnMobile]}>
+      <View
+        style={[
+          styles.circleBackdrop,
+          {
+            width: circleSize,
+            height: circleSize,
+            borderRadius: circleSize / 2,
+          },
+        ]}
+      >
+        <Image
+          source={require('../../assets/profile.jpg')}
+          accessibilityLabel={`${PROFILE.name} profile photo`}
+          style={{
+            width: imageSize,
+            height: imageSize,
+            borderRadius: imageSize / 2,
+          }}
+          resizeMode="cover"
+        />
+      </View>
+    </View>
+  );
 
   return (
     <View style={[styles.container, isMobile && styles.containerMobile]}>
       <View style={[styles.heroRow, stackHero && styles.heroRowMobile]}>
+        {stackHero ? photoElement : null}
+
         {/* Left Column: Greeting, Name, Big Orange Title, Socials, CTAs, Stats */}
         <View style={[styles.textColumn, stackHero && styles.textColumnStacked]}>
           <Text style={styles.greeting}>Hi I am</Text>
@@ -103,15 +132,15 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
           </View>
 
           {/* 3-Column Dark Stat Bar */}
-          <View style={[styles.statsBar, isMobile && styles.statsBarMobile]}>
+          <View style={[styles.statsBar, stackStats && styles.statsBarMobile]}>
             {HERO_STATS.map((stat, index) => (
               <React.Fragment key={stat.label}>
-                <View style={[styles.statItem, isMobile && styles.statItemMobile]}>
+                <View style={[styles.statItem, stackStats && styles.statItemMobile]}>
                   <Text style={styles.statValue}>{stat.value}</Text>
                   <Text style={styles.statLabel}>{stat.label}</Text>
                 </View>
                 {index < HERO_STATS.length - 1 ? (
-                  isMobile ? (
+                  stackStats ? (
                     <View style={styles.statDividerHorizontal} />
                   ) : (
                     <View style={styles.statDivider} />
@@ -123,29 +152,7 @@ export function HeroSection({ onViewProjects, onContactMe }: HeroSectionProps) {
         </View>
 
         {/* Right Column: Large Dark Circle with Profile Portrait */}
-        <View style={[styles.photoColumn, stackHero && styles.photoColumnMobile]}>
-          <View
-            style={[
-              styles.circleBackdrop,
-              {
-                width: circleSize,
-                height: circleSize,
-                borderRadius: circleSize / 2,
-              },
-            ]}
-          >
-            <Image
-              source={require('../../assets/profile.jpg')}
-              accessibilityLabel={`${PROFILE.name} profile photo`}
-              style={{
-                width: imageSize,
-                height: imageSize,
-                borderRadius: imageSize / 2,
-              }}
-              resizeMode="cover"
-            />
-          </View>
-        </View>
+        {!stackHero ? photoElement : null}
       </View>
     </View>
   );
@@ -168,7 +175,7 @@ const styles = StyleSheet.create({
     gap: 44,
   },
   heroRowMobile: {
-    flexDirection: 'column-reverse',
+    flexDirection: 'column',
     alignItems: 'flex-start',
     gap: 28,
   },
